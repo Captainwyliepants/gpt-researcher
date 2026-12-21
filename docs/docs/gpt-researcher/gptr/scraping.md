@@ -32,6 +32,13 @@ You can choose your preferred scraping method by setting the `SCRAPER` environme
    export SCRAPER="firecrawl"
    ```
 
+4. For a **free, local** option that renders JavaScript and returns clean Markdown, set the Scraper to `crawl4ai`. [crawl4ai](https://github.com/unclecode/crawl4ai) runs a headless browser on your machine, so it needs no API key.
+   ```bash
+   pip install crawl4ai
+   crawl4ai-setup
+   export SCRAPER="crawl4ai"
+   ```
+
 Note: If not set, GPT Researcher will default to BeautifulSoup for scraping.
 
 ## Scraping Methods Explained
@@ -114,6 +121,19 @@ Usage Considerations:
 - API calls are metered based on your Tavily plan
 - Best for production environments where reliability is crucial
 - Ideal for businesses and applications that need consistent scraping results
+
+### crawl4ai (Free, Local)
+When `SCRAPER="crawl4ai"`, GPT Researcher fetches each page with crawl4ai's headless browser and keeps its "fit markdown", which prunes navigation, footers and other boilerplate. This method:
+
+- Runs locally with no API key or per-page cost
+- Renders JavaScript-heavy pages
+- Returns Markdown that is already cleaned for an LLM
+
+Usage Considerations:
+- Each fetch opens a browser, so it is slower and uses more memory than `bs`
+- `CRAWL4AI_CONCURRENCY` caps pages fetched at once (default `3`)
+- `CRAWL4AI_PAGE_TIMEOUT_MS` sets the per-page timeout (default `30000`)
+- `CRAWL4AI_FIT_MARKDOWN=false` returns the full page Markdown instead of the pruned version
 
 ### FireCrawl (Recommended for Production)
 When `SCRAPER="firecrawl"`, GPT Researcher uses FireCrawl Scrape API for web scraping in markdown format. This method:

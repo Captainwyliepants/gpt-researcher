@@ -48,7 +48,7 @@ def modules():
             mod.__dict__.update(attrs)
             sys.modules[name] = mod
         pkg = sys.modules["gpt_researcher.scraper"]
-        for name in ("ArxivScraper", "BeautifulSoupScraper", "BrowserScraper", "FireCrawl",
+        for name in ("ArxivScraper", "BeautifulSoupScraper", "BrowserScraper", "Crawl4AIScraper", "FireCrawl",
                      "NoDriverScraper", "PDFScraper", "TavilyExtract", "WebBaseLoaderScraper"):
             setattr(pkg, name, object)
         scraper = load_module("gpt_researcher.scraper.scraper", "scraper/scraper.py")
