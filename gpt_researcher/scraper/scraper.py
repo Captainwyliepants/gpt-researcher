@@ -22,6 +22,7 @@ from . import (
     ArxivScraper,
     BeautifulSoupScraper,
     BrowserScraper,
+    Crawl4AIScraper,
     FireCrawl,
     NoDriverScraper,
     PDFScraper,
@@ -390,6 +391,7 @@ class Scraper:
             "nodriver": NoDriverScraper,
             "tavily_extract": TavilyExtract,
             "firecrawl": FireCrawl,
+            "crawl4ai": Crawl4AIScraper,
         }
 
         scraper_key = None

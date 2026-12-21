@@ -6,6 +6,7 @@ from .browser.browser import BrowserScraper
 from .browser.nodriver_scraper import NoDriverScraper
 from .tavily_extract.tavily_extract import TavilyExtract
 from .firecrawl.firecrawl import FireCrawl
+from .crawl4ai_scraper.crawl4ai_scraper import Crawl4AIScraper
 from .scraper import Scraper
 
 PyMuPDFScraper = PDFScraper  # Backward-compatible name from before PyMuPDF was dropped. :-)
@@ -21,4 +22,5 @@ __all__ = [
     "TavilyExtract",
     "Scraper",
     "FireCrawl",
+    "Crawl4AIScraper",
 ]
